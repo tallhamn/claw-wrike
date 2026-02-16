@@ -1,0 +1,29 @@
+{
+  "name": "claw-wrike",
+  "version": "0.1.0",
+  "description": "CLI for the Wrike REST API",
+  "type": "module",
+  "bin": {
+    "claw-wrike": "./bin/claw-wrike"
+  },
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc",
+    "test": "vitest run test/unit",
+    "test:watch": "vitest test/unit",
+    "test:integration": "vitest run test/integration --sequence"
+  },
+  "dependencies": {
+    "commander": "^13.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

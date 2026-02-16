@@ -1,0 +1,31 @@
+{
+  "id": "claw-wrike",
+  "name": "Wrike CLI",
+  "description": "Manage Wrike tasks, projects, folders, and comments via the Wrike REST API",
+  "version": "0.1.0",
+  "skills": ["./skills/wrike"],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "token": {
+        "type": "string",
+        "description": "Wrike permanent API token"
+      },
+      "host": {
+        "type": "string",
+        "description": "Wrike API host (auto-detected)",
+        "enum": ["www.wrike.com", "app-eu.wrike.com"]
+      }
+    }
+  },
+  "uiHints": {
+    "token": {
+      "label": "API Token",
+      "placeholder": "eyJhbG..."
+    },
+    "host": {
+      "label": "Data Center",
+      "placeholder": "www.wrike.com"
+    }
+  }
+}
