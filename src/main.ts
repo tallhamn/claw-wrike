@@ -6,12 +6,13 @@ import { ok, fail } from './output.js';
 import type { WrikeAccount } from './types.js';
 import { accountInfo } from './commands/account.js';
 import { spaceList, spaceGet } from './commands/spaces.js';
-import { folderList, folderGet } from './commands/folders.js';
+import { folderList, folderGet, folderCreate, folderUpdate, folderDelete } from './commands/folders.js';
 import {
   taskList,
   taskGet,
   taskCreate,
   taskUpdate,
+  taskDelete,
   taskByPermalink,
 } from './commands/tasks.js';
 import { commentList, commentAdd, commentUpdate, commentDelete } from './commands/comments.js';
@@ -165,6 +166,69 @@ folderCmd
     }),
   );
 
+folderCmd
+  .command('create')
+  .description('Create a folder or project')
+  .requiredOption('--parent <id>', 'Parent folder ID')
+  .requiredOption('--title <title>', 'Folder/project title')
+  .option('--description <text>', 'Folder description')
+  .option('--project', 'Create as a project (adds project properties)')
+  .option('--owner <id>', 'Project owner contact ID (repeatable)', (val: string, prev: string[]) => [...prev, val], [] as string[])
+  .option('--status <id>', 'Project custom status ID')
+  .option('--start-date <date>', 'Project start date (YYYY-MM-DD)')
+  .option('--end-date <date>', 'Project end date (YYYY-MM-DD)')
+  .option('--dry-run', 'Show what would be sent without executing')
+  .action(
+    wrap(async (opts) => {
+      const { client } = getClientAndCache();
+      return folderCreate(client, {
+        parentId: opts.parent,
+        title: opts.title,
+        description: opts.description,
+        project: opts.project,
+        ownerIds: opts.owner?.length ? opts.owner : undefined,
+        customStatusId: opts.status,
+        startDate: opts.startDate,
+        endDate: opts.endDate,
+        dryRun: opts.dryRun,
+      });
+    }),
+  );
+
+folderCmd
+  .command('update')
+  .description('Update a folder or project')
+  .requiredOption('--id <id>', 'Folder ID')
+  .option('--title <title>', 'New title')
+  .option('--description <text>', 'New description')
+  .option('--add-parent <id>', 'Add to parent folder')
+  .option('--remove-parent <id>', 'Remove from parent folder')
+  .option('--dry-run', 'Show what would be sent without executing')
+  .action(
+    wrap(async (opts) => {
+      const { client } = getClientAndCache();
+      return folderUpdate(client, opts.id, {
+        title: opts.title,
+        description: opts.description,
+        addParents: opts.addParent ? [opts.addParent] : undefined,
+        removeParents: opts.removeParent ? [opts.removeParent] : undefined,
+        dryRun: opts.dryRun,
+      });
+    }),
+  );
+
+folderCmd
+  .command('delete')
+  .description('Delete a folder or project (moves to recycle bin)')
+  .requiredOption('--id <id>', 'Folder ID')
+  .option('--dry-run', 'Show what would be sent without executing')
+  .action(
+    wrap(async (opts) => {
+      const { client } = getClientAndCache();
+      return folderDelete(client, opts.id, { dryRun: opts.dryRun });
+    }),
+  );
+
 // ── Tasks ───────────────────────────────────────────────────────────────────
 
 const taskCmd = program.command('task').description('Manage tasks');
@@ -259,6 +323,18 @@ taskCmd
         start: opts.start,
         dryRun: opts.dryRun,
       });
+    }),
+  );
+
+taskCmd
+  .command('delete')
+  .description('Delete a task (moves to recycle bin)')
+  .requiredOption('--id <id>', 'Task ID')
+  .option('--dry-run', 'Show what would be sent without executing')
+  .action(
+    wrap(async (opts) => {
+      const { client } = getClientAndCache();
+      return taskDelete(client, opts.id, { dryRun: opts.dryRun });
     }),
   );
 

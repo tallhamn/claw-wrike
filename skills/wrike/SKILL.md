@@ -38,6 +38,20 @@ claw-wrike folder list                      # List all folders (tree structure)
 claw-wrike folder list --space <id>         # List folders in a space
 claw-wrike folder list --parent <id>        # List child folders
 claw-wrike folder get --id <id>             # Get folder details
+
+claw-wrike folder create --parent <id> --title "Folder name"
+claw-wrike folder create --parent <id> --title "Project name" --project
+claw-wrike folder create --parent <id> --title "Project name" --project --owner <contactId> --start-date 2026-03-01 --end-date 2026-06-01
+claw-wrike folder create --parent <id> --title "Folder name" --dry-run   # Preview without creating
+
+claw-wrike folder update --id <id> --title "New title"
+claw-wrike folder update --id <id> --description "New description"
+claw-wrike folder update --id <id> --add-parent <folderId>              # Move into another parent
+claw-wrike folder update --id <id> --remove-parent <folderId>           # Remove from a parent
+claw-wrike folder update --id <id> --dry-run                            # Preview without updating
+
+claw-wrike folder delete --id <id>                                      # Moves to recycle bin
+claw-wrike folder delete --id <id> --dry-run                            # Preview without deleting
 ```
 
 ### Tasks
@@ -63,6 +77,9 @@ claw-wrike task update --id <id> --remove-assignee "Jane"
 claw-wrike task update --id <id> --due 2026-04-01 --importance Low
 claw-wrike task update --id <id> --status <customStatusId>
 claw-wrike task update --id <id> --dry-run                           # Preview without updating
+
+claw-wrike task delete --id <id>                                     # Moves to recycle bin
+claw-wrike task delete --id <id> --dry-run                           # Preview without deleting
 ```
 
 ### Comments

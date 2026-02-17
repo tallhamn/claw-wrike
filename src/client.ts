@@ -203,7 +203,13 @@ export class WrikeClient {
     return response.data;
   }
 
-  async del(path: string, options?: { dryRun?: boolean }): Promise<void> {
-    await this.request('DELETE', path, { dryRun: options?.dryRun });
+  async del<T>(
+    path: string,
+    options?: { dryRun?: boolean },
+  ): Promise<T[]> {
+    const response = await this.request<T>('DELETE', path, {
+      dryRun: options?.dryRun,
+    });
+    return response.data;
   }
 }

@@ -50,6 +50,9 @@ export async function commentDelete(
   client: WrikeClient,
   id: string,
   dryRun?: boolean,
-): Promise<void> {
-  await client.del(`/comments/${id}`, { dryRun });
+): Promise<WrikeComment> {
+  const comments = await client.del<WrikeComment>(`/comments/${id}`, {
+    dryRun,
+  });
+  return comments[0];
 }

@@ -186,6 +186,17 @@ export async function taskUpdate(
   return enrichTask(tasks[0], cache);
 }
 
+export async function taskDelete(
+  client: WrikeClient,
+  id: string,
+  opts?: { dryRun?: boolean },
+): Promise<WrikeTask> {
+  const tasks = await client.del<WrikeTask>(`/tasks/${id}`, {
+    dryRun: opts?.dryRun,
+  });
+  return tasks[0];
+}
+
 export async function taskByPermalink(
   client: WrikeClient,
   cache: Cache,
