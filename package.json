@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "tsx src/main.ts",
     "build": "tsc",
+    "prepublishOnly": "npm run build",
     "test": "vitest run test/unit",
     "test:watch": "vitest test/unit",
     "test:integration": "vitest run test/integration --sequence"

@@ -1,9 +1,2 @@
-#!/usr/bin/env bash
-SOURCE="$0"
-while [ -L "$SOURCE" ]; do
-  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
-  SOURCE="$(readlink "$SOURCE")"
-  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
-done
-SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
-exec npx --prefix "$SCRIPT_DIR" tsx "$SCRIPT_DIR/src/main.ts" "$@"
+#!/usr/bin/env node
+import('../dist/main.js');
