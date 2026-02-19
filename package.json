@@ -1,11 +1,17 @@
 {
   "name": "claw-wrike",
   "version": "0.1.0",
-  "description": "CLI for the Wrike REST API",
+  "description": "OpenClaw-native CLI for the Wrike REST API",
   "type": "module",
   "bin": {
-    "claw-wrike": "./bin/claw-wrike"
+    "claw-wrike": "bin/claw-wrike"
   },
+  "files": [
+    "bin/",
+    "dist/",
+    "skills/",
+    "LICENSE"
+  ],
   "scripts": {
     "dev": "tsx src/main.ts",
     "build": "tsc",
@@ -14,6 +20,16 @@
     "test:watch": "vitest test/unit",
     "test:integration": "vitest run test/integration --sequence"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tallhamn/claw-wrike.git"
+  },
+  "keywords": [
+    "openclaw",
+    "wrike",
+    "cli",
+    "project-management"
+  ],
   "dependencies": {
     "commander": "^13.1.0"
   },
